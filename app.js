@@ -1,6 +1,10 @@
 'use strict';
 const $=s=>document.querySelector(s)
 const hero=[3,8,17],order=[...hero,0,1,2,4,5,6,7,9,10,11,12,13,14,15,16,18,19,20]
+const newCollections=[
+  {id:"automotive",category:"Automotive"},
+  {id:"creator",category:"Creator"}
+]
 const local={3:'hala.mp4',8:'falcon.mp4',17:'noor.mp4'}
 const posters={3:'car.jpg',8:'beach.jpg',17:'testnoor.jpg'}
 const scenes={...posters,3:'dubai.jpg'}
@@ -28,11 +32,11 @@ for(const i of hero){
 }
 choose(3)
 $('#play').onclick=()=>openFilm(featured,hero)
-function card(i){
+function card(i,list=selection){
  const [name,category,cover]=films[i]
- const b=button('Play '+name,()=>openFilm(i,selection))
+ const b=button('Play '+name,()=>openFilm(i,list))
  b.className='card'
- const pic=i===12||i===13?'<span class="swatch" style="background:'+(i===12?'#f2ba94;color:#462516':'#681c36')+'">'+name+'</span>':'<img loading="lazy" alt="" src="'+(posters[i]||covers[cover])+'">'
+ const pic=cover==="new-7"?'<span class="swatch valueCover">Brand value</span>':i===12||i===13?'<span class="swatch" style="background:'+(i===12?'#f2ba94;color:#462516':'#681c36')+'">'+name+'</span>':'<img loading="lazy" alt="" src="'+(posters[i]||covers[cover])+'">'
  b.innerHTML='<span class="frame '+(i===9?'red':'')+'">'+pic+'<i class="play"></i></span><span class="meta"><b>'+name+'</b><small>'+category+'</small></span>'
  return b
 }
@@ -45,7 +49,7 @@ function selectGroup(name,ids){
  selection=ids
  for(const b of $('#filters').children)b.setAttribute('aria-pressed',b.dataset.name===name)
  $('#grid').dataset.group=name
- $('#grid').replaceChildren(...ids.map(card))
+ $('#grid').replaceChildren(...ids.map(i=>card(i,ids)))
 }
 for(const [name,ids] of groups){
  const b=button(name+' ('+ids.length+')',()=>selectGroup(name,ids))
@@ -54,6 +58,10 @@ for(const [name,ids] of groups){
  $('#filters').append(b)
 }
 selectGroup(...groups[0])
+for(const {id,category} of newCollections){
+ const ids=films.flatMap((film,i)=>film[1]===category?[i]:[])
+ $('#'+id+' .projectGrid').replaceChildren(...ids.map(i=>card(i,ids)))
+}
 function stop(){
  const v=screenBox.querySelector('video')
  if(v){v.pause();v.removeAttribute('src');v.load()}

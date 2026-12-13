@@ -5,7 +5,7 @@ const local={3:'hala.mp4',8:'falcon.mp4',17:'noor.mp4'}
 const posters={3:'car.jpg',8:'beach.jpg',17:'testnoor.jpg'}
 const scenes={...posters,3:'dubai.jpg'}
 const player=$('dialog'),screenBox=$('#screen')
-let featured=3,selection=order,current,playlist,expanded=false
+let featured=3,selection=order,current,playlist
 function button(label,action){
  const el=document.createElement('button')
  el.type='button'
@@ -36,24 +36,24 @@ function card(i){
  b.innerHTML='<span class="frame '+(i===9?'red':'')+'">'+pic+'<i class="play"></i></span><span class="meta"><b>'+name+'</b><small>'+category+'</small></span>'
  return b
 }
-function render(){
- const visible=expanded?selection:selection.slice(0,9)
- $('#grid').replaceChildren(...visible.map(card))
- $('#more').hidden=selection.length<=visible.length
+const groups=[
+ ['Films',order.filter(i=>['Brand & Event','Interviews'].includes(films[i][1]))],
+ ['AI',order.filter(i=>films[i][1]==='AI & CGI')],
+ ['Fashion',order.filter(i=>films[i][1]==='Fashion')]
+]
+function selectGroup(name,ids){
+ selection=ids
+ for(const b of $('#filters').children)b.setAttribute('aria-pressed',b.dataset.name===name)
+ $('#grid').dataset.group=name
+ $('#grid').replaceChildren(...ids.map(card))
 }
-for(const genre of ['All','Brand & Event','Fashion','Interviews','AI & CGI']){
- const b=button(genre,()=>{
-  selection=genre==='All'?order:order.filter(i=>films[i][1]===genre)
-  expanded=genre!=='All'
-  for(const other of $('#filters').children)other.setAttribute('aria-pressed',other===b)
-  render()
- })
- b.textContent=genre
- b.setAttribute('aria-pressed',genre==='All')
+for(const [name,ids] of groups){
+ const b=button(name+' ('+ids.length+')',()=>selectGroup(name,ids))
+ b.dataset.name=name
+ b.innerHTML=name+'<sup>'+ids.length+'</sup>'
  $('#filters').append(b)
 }
-$('#more').onclick=()=>{expanded=true;render();$('#grid').children[9].focus({preventScroll:true})}
-render()
+selectGroup(...groups[0])
 function stop(){
  const v=screenBox.querySelector('video')
  if(v){v.pause();v.removeAttribute('src');v.load()}

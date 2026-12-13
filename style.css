@@ -37,9 +37,6 @@ button:hover .play{background:var(--accent);border-color:var(--accent)}
 img{display:block;width:100%;height:100%;object-fit:cover}
 .section{padding-block:60px 80px;border-bottom:1px solid var(--line)}
 h2{font-size:clamp(46px,4.7vw,82px);line-height:1;letter-spacing:-.065em}
-#filters{gap:6px;flex-wrap:wrap;justify-content:start}
-#filters button{border-radius:40px;border:1px solid #414141;padding:10px 15px;font-size:14px}
-#filters button[aria-pressed=true],#filters button:hover{background:var(--paper);color:#111}
 #grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 22px;margin-top:35px}
 .card{text-align:left}.frame{position:relative;display:block;aspect-ratio:1.48;overflow:hidden;border-radius:7px;background:#222}
 .frame img{transition:transform .55s}.frame .play{position:absolute;left:17px;bottom:17px;width:43px;height:43px}
@@ -50,7 +47,7 @@ h2{font-size:clamp(46px,4.7vw,82px);line-height:1;letter-spacing:-.065em}
 #more{display:block;margin:46px auto 0}#more[hidden]{display:none}
 .split{display:grid;grid-template-columns:42% 58%;padding-block:85px}
 .split h2{margin-top:29px}.bio p{max-width:670px;font-size:18px;line-height:1.58;color:var(--muted)}
-.bio p+p{margin-top:20px}.bio p:first-child{font-size:clamp(23px,2vw,34px);line-height:1.32;letter-spacing:-.025em;color:var(--paper)}
+.bio p+p{margin-top:20px}.bio p:first-of-type{font-size:clamp(23px,2vw,34px);line-height:1.32;letter-spacing:-.025em;color:var(--paper)}
 .reach{display:flex;align-items:flex-start;justify-content:center;flex-direction:column;gap:20px;font-size:clamp(18px,2.1vw,38px);letter-spacing:-.04em}
 .reach a{border-bottom:1px solid #777;padding-bottom:6px;overflow-wrap:anywhere}
 footer{padding-block:30px;font-size:14px;color:#ccc}
@@ -69,6 +66,27 @@ header{height:76px}.mark svg{width:57px}nav{gap:18px;font-size:14px}.talk{paddin
 h1{font-size:clamp(65px,18vw,105px);margin-top:24px}.eyebrow{font-size:12px;letter-spacing:.11em}.title p{font-size:16px}
 .featuring{position:static;display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px}#switch{margin:0;gap:7px}#switch button{width:clamp(32px,10vw,62px);height:38px}
 #play{gap:10px}#play small{font-size:11px;letter-spacing:.08em}#play strong{font-size:18px}.play{width:43px;height:43px}
-.section{padding-block:44px}#filters button{padding:9px 12px;font-size:13px}#grid,.split{grid-template-columns:1fr;gap:30px}#grid{margin-top:24px}
+.section{padding-block:44px}#grid,.split{grid-template-columns:1fr;gap:30px}#grid{margin-top:24px}
 .split h2{margin-top:20px}.reach{font-size:clamp(17px,5.3vw,26px)}#screen{height:63dvh}.tools{padding:10px}.tools button:not(#close){padding:10px 14px}footer{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.profile{display:flex;align-items:center;gap:13px;font-size:17px;width:fit-content;color:#eee}
+.profile span{display:block;width:52px;aspect-ratio:1;overflow:hidden;border-radius:50%;box-shadow:0 0 0 2px #ffffffbf}
+.profile:hover span{box-shadow:0 0 0 2px var(--accent)}
+.profile img{width:230%;height:auto;transform:translate(-24%,-28%)}
+#about{align-items:center;grid-template-columns:37% 55%;gap:8%}
+.portrait{overflow:hidden;aspect-ratio:4/5;border-radius:9px;max-width:490px;width:100%}
+.portrait img{width:160%;height:auto;transform:translate(-19%,-27.5%)}
+.bio h2{margin:22px 0 30px;font-size:clamp(40px,4.6vw,78px)}
+#filters{gap:clamp(26px,3.5vw,58px);border-bottom:1px solid var(--line)}
+#filters button{display:flex;align-items:flex-start;gap:8px;padding:15px 0 16px;font-size:clamp(18px,1.55vw,25px);letter-spacing:-.03em;color:#b6b6b6;position:relative}
+#filters sup{font:13px Arial;letter-spacing:0;color:#aaa}
+#filters button[aria-pressed=true],#filters button:hover{color:var(--paper)}
+#filters button[aria-pressed=true] sup{color:var(--accent)}
+#filters button[aria-pressed=true]:after{content:"";height:3px;position:absolute;inset:auto 0 -1px;background:var(--accent)}
+#grid[data-group="Fashion"] .frame{aspect-ratio:4/5}
+#grid[data-group="Fashion"] .red img{transform:rotate(90deg) scale(1.28)}
+#grid[data-group="AI"] .frame{aspect-ratio:1.18}
+#grid[data-group="AI"] .meta small,#grid[data-group="Fashion"] .meta small{display:none}
+@media(max-width:1040px){#filters{width:100%;justify-content:flex-start}#about{grid-template-columns:42% 53%;gap:5%}.bio p{font-size:16px}}
+@media(max-width:720px){#about{grid-template-columns:1fr;gap:32px}.portrait{max-width:410px;justify-self:center}.profile span{width:43px}.profile{font-size:16px}#filters{justify-content:space-between;gap:8px}#work .row{gap:14px}.bio h2{margin:15px 0 20px}.bio p:first-of-type{font-size:22px}}

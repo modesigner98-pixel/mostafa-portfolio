@@ -89,7 +89,7 @@ $('#guideClose').onclick=closeGuide
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape'&&!guidePanel.hidden&&!player.open)closeGuide()
 })
-for(const [id,label] of [...Object.entries(groupForHash),['about','About me'],['toolkit','Creative Toolkit'],['contact','Contact']]){
+for(const [id,label] of [...Object.entries(groupForHash),['about','About me'],['toolkit','Creative Toolkit'],['brands','Brands'],['contact','Contact']]){
  const link=document.createElement('a')
  link.href='#'+id
  link.textContent=label==='Creator'?'Creator Projects':label

@@ -147,3 +147,13 @@ h1{font-size:clamp(65px,18vw,105px);margin-top:24px}.eyebrow{font-size:12px;lett
  #guideToggle img{width:47px;height:47px}
  footer{padding-right:85px}
 }
+.credentials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 24px;margin:28px 0 0}
+.credentials>div{border-top:1px solid var(--line);padding-top:11px}
+.credentials>div:last-child{grid-column:1/-1}
+.credentials dt{color:var(--accent);font-size:13px;font-weight:700}
+.credentials dd{margin:6px 0 0;font-size:16px;line-height:1.4}
+#brands h2 em{color:var(--accent)}
+.brandGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:35px 0 0}
+.brandGrid li{display:grid;place-items:center;padding:14px;min-height:78px;border:1px solid var(--line);border-radius:8px;background:#171818;text-align:center;font-size:clamp(15px,1.45vw,23px);font-weight:700;letter-spacing:-.025em}
+@media(max-width:780px){.brandGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:500px){.brandGrid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:23px}.brandGrid li{min-height:62px;padding:10px}.credentials{gap:14px 12px}}

@@ -124,3 +124,26 @@ h1{font-size:clamp(65px,18vw,105px);margin-top:24px}.eyebrow{font-size:12px;lett
 .valueCover{background:linear-gradient(135deg,#44281b,#191715);color:#ffe1c7}
 @media(max-width:1040px){.projectGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.projectGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 13px;margin-top:24px}.projectGrid .meta b{font-size:17px}.projectGrid .play{bottom:9px;left:9px;width:33px;height:33px}}
+
+#filters{gap:clamp(18px,2.3vw,42px)}
+#grid[data-group="Creator"] .frame{aspect-ratio:4/5}
+#grid[data-group="Creator"] .meta small,#grid[data-group="Automotive"] .meta small{display:none}
+.portfolioGuide{position:fixed;inset:auto max(15px,env(safe-area-inset-right)) max(15px,env(safe-area-inset-bottom)) auto;z-index:4;display:grid;justify-items:end;gap:9px}
+#guideToggle{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:40px;border:1px solid #555;background:#1a1b1d;box-shadow:0 4px 22px #0008;font-size:14px}
+#guideToggle:hover,#guideToggle[aria-expanded=true]{border-color:var(--accent)}
+#guideToggle img{width:53px;height:53px;object-fit:cover;object-position:center 5%;border-radius:100%;background:#303033}
+#guidePanel{padding:16px;background:#191a1c;border:1px solid #515151;border-radius:15px;box-shadow:0 8px 34px #0009;width:min(310px,calc(100vw - 32px));max-height:70dvh;overflow:auto}
+.guideHeading{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:12px}
+.guideHeading h2{font:600 17px/1.25 Arial;letter-spacing:-.02em}
+#guideClose{font-size:23px;width:38px;height:38px;border-radius:50%;flex:none}
+#guideChoices{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+#guideChoices a{display:flex;align-items:center;min-height:43px;border-radius:8px;padding:7px 9px;border:1px solid #454548;font-size:14px}
+#guideChoices a:hover,#guideClose:hover{background:var(--accent);color:#151515}
+@media(max-width:720px){
+ #filters{justify-content:start;gap:9px 20px;flex-wrap:wrap}
+ #filters button{padding:9px 0;font-size:16px;gap:4px}
+ #guideToggle span{display:none}
+ #guideToggle{padding:5px}
+ #guideToggle img{width:47px;height:47px}
+ footer{padding-right:85px}
+}

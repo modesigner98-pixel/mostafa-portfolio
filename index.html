@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101111">
 <meta name="description" content="Films by Mostafa Ibrahim Mansour, an Egyptian filmmaker and video editor based in the UAE. Explore fashion, brand films, interviews, live events and CGI.">
 <link rel="preload" as="image" href="dubai.jpg">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head><body id="home">
 <header class="wrap">
 <a class="mark" href="#home" aria-label="Mostafa Mansour home"><svg viewBox="0 0 88 40" width="80" fill="none" aria-hidden="true"><path d="M5 36V5L21 28L37 5V36M37 5L53 28L69 5V36" stroke="currentColor" stroke-width="8" stroke-linejoin="bevel"/><circle cx="82" cy="32" r="4" fill="#ff7247"/></svg></a>
@@ -23,17 +23,8 @@
 </section>
 <section id="work" class="wrap section">
 <div class="row"><h2>Selected <em>work</em></h2><div id="filters" role="group" aria-label="Filter projects"></div></div>
-<nav class="collections" aria-label="More work"><a href="#automotive">Automotive</a><a href="#creator">Creator Projects</a></nav>
 <div id="grid"></div>
 
-</section>
-<section id="automotive" class="wrap section" aria-labelledby="autoTitle">
-<h2 id="autoTitle">Automotive <em>films.</em></h2>
-<div class="projectGrid"></div>
-</section>
-<section id="creator" class="wrap section" aria-labelledby="creatorTitle">
-<h2 id="creatorTitle">Creator <em>projects.</em></h2>
-<div class="projectGrid"></div>
 </section>
 <section id="about" class="wrap section split">
 <div class="portrait"><img src="mostafa.jpg" alt="Mostafa Ibrahim Mansour"></div>
@@ -55,7 +46,17 @@
 <section class="wrap section split" id="contact"><div><div class="eyebrow">Contact</div><h2>Let's <em>talk.</em></h2></div>
 <div class="reach"><a href="mailto:mostafamansour14@hotmail.com">mostafamansour14@hotmail.com</a><a href="https://wa.me/971564771184" target="_blank" rel="noopener">WhatsApp &nbsp; +971 56 477 1184</a></div></section>
 </main><footer class="wrap">© 2026 Mostafa Mansour<a href="#home">Back to top</a></footer>
+<aside class="portfolioGuide" aria-label="Portfolio guide">
+ <div id="guidePanel" hidden>
+  <div class="guideHeading"><h2 id="guideTitle">What are you looking for?</h2><button type="button" id="guideClose" aria-label="Close portfolio guide">&times;</button></div>
+  <div id="guideChoices" aria-labelledby="guideTitle"></div>
+ </div>
+ <button type="button" id="guideToggle" aria-expanded="false" aria-controls="guidePanel" aria-label="Explore with Mostafa">
+  <img src="guide-hello.webp" width="300" height="450" alt="">
+  <span>Explore with me</span>
+ </button>
+</aside>
 <dialog aria-labelledby="title"><div class="tools"><h3 id="title"></h3><button id="close" aria-label="Close film">×</button></div>
 <div id="screen"></div><div class="tools"><button id="retry">Reload player</button><button id="next">Next film</button></div></dialog>
-<script src="films.js?v=4"></script><script src="covers.js?v=4"></script><script src="app.js?v=4"></script>
+<script src="films.js?v=4"></script><script src="covers.js?v=4"></script><script src="app.js?v=5"></script>
 </body></html>

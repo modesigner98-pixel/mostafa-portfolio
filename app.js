@@ -1,10 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s)
 const hero=[3,8,17],order=[...hero,0,1,2,4,5,6,7,9,10,11,12,13,14,15,16,18,19,20]
-const newCollections=[
-  {id:"automotive",category:"Automotive"},
-  {id:"creator",category:"Creator"}
-]
 const local={3:'hala.mp4',8:'falcon.mp4',17:'noor.mp4'}
 const posters={3:'car.jpg',8:'beach.jpg',17:'testnoor.jpg'}
 const scenes={...posters,3:'dubai.jpg'}
@@ -43,7 +39,9 @@ function card(i,list=selection){
 const groups=[
  ['Films',order.filter(i=>['Brand & Event','Interviews'].includes(films[i][1]))],
  ['AI',order.filter(i=>films[i][1]==='AI & CGI')],
- ['Fashion',order.filter(i=>films[i][1]==='Fashion')]
+ ['Fashion',order.filter(i=>films[i][1]==='Fashion')],
+ ['Automotive',films.flatMap((film,i)=>film[1]==='Automotive'?[i]:[])],
+ ['Creator',films.flatMap((film,i)=>film[1]==='Creator'?[i]:[])]
 ]
 function selectGroup(name,ids){
  selection=ids
@@ -52,15 +50,62 @@ function selectGroup(name,ids){
  $('#grid').replaceChildren(...ids.map(i=>card(i,ids)))
 }
 for(const [name,ids] of groups){
- const b=button(name+' ('+ids.length+')',()=>selectGroup(name,ids))
+ const b=button(name+' ('+ids.length+')',()=>{
+  selectGroup(name,ids)
+  history.replaceState(null,'','#'+name.toLowerCase())
+ })
  b.dataset.name=name
  b.innerHTML=name+'<sup>'+ids.length+'</sup>'
  $('#filters').append(b)
 }
-selectGroup(...groups[0])
-for(const {id,category} of newCollections){
- const ids=films.flatMap((film,i)=>film[1]===category?[i]:[])
- $('#'+id+' .projectGrid').replaceChildren(...ids.map(i=>card(i,ids)))
+const groupForHash={films:'Films',ai:'AI',fashion:'Fashion',automotive:'Automotive',creator:'Creator'}
+function currentGroup(){
+ return groups.find(([name])=>name===groupForHash[location.hash.slice(1)])||groups[0]
+}
+selectGroup(...currentGroup())
+function revealWork(){
+ $('#work').scrollIntoView()
+}
+if(Object.hasOwn(groupForHash,location.hash.slice(1)))requestAnimationFrame(revealWork)
+window.addEventListener('hashchange',()=>{
+ if(!Object.hasOwn(groupForHash,location.hash.slice(1)))return
+ selectGroup(...currentGroup())
+ revealWork()
+})
+const guideToggle=$('#guideToggle'),guidePanel=$('#guidePanel'),guideImage=guideToggle.querySelector('img')
+let poseTimer
+function setGuide(open,pose){
+ clearTimeout(poseTimer)
+ guidePanel.hidden=!open
+ guideToggle.setAttribute('aria-expanded',open)
+ guideImage.src='guide-'+(pose||(open?'ask':'hello'))+'.webp'
+}
+guideToggle.onclick=()=>setGuide(guidePanel.hidden)
+function closeGuide(){
+ setGuide(false)
+ guideToggle.focus()
+}
+$('#guideClose').onclick=closeGuide
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&!guidePanel.hidden&&!player.open)closeGuide()
+})
+for(const [id,label] of [...Object.entries(groupForHash),['about','About me'],['toolkit','Creative Toolkit'],['contact','Contact']]){
+ const link=document.createElement('a')
+ link.href='#'+id
+ link.textContent=label==='Creator'?'Creator Projects':label
+ link.addEventListener('click',()=>{
+  setGuide(false,'point')
+  poseTimer=setTimeout(()=>setGuide(false),1400)
+  const group=groups.find(([name])=>name===label)
+  if(group)selectGroup(...group)
+  const destination=$(group?'#work':'#'+id)
+  destination.tabIndex=-1
+  requestAnimationFrame(()=>{
+   destination.focus({preventScroll:true})
+   if(group)revealWork()
+  })
+ })
+ $('#guideChoices').append(link)
 }
 function stop(){
  const v=screenBox.querySelector('video')

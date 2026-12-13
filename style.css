@@ -90,3 +90,27 @@ h1{font-size:clamp(65px,18vw,105px);margin-top:24px}.eyebrow{font-size:12px;lett
 #grid[data-group="AI"] .meta small,#grid[data-group="Fashion"] .meta small{display:none}
 @media(max-width:1040px){#filters{width:100%;justify-content:flex-start}#about{grid-template-columns:42% 53%;gap:5%}.bio p{font-size:16px}}
 @media(max-width:720px){#about{grid-template-columns:1fr;gap:32px}.portrait{max-width:410px;justify-self:center}.profile span{width:43px}.profile{font-size:16px}#filters{justify-content:space-between;gap:8px}#work .row{gap:14px}.bio h2{margin:15px 0 20px}.bio p:first-of-type{font-size:22px}}
+
+#toolkit{padding-block:clamp(50px,6vw,92px)}
+#toolTitle{margin-bottom:clamp(30px,4vw,54px)}
+#toolTitle em{color:var(--accent)}
+.toolRow{border-top:1px solid var(--line);display:grid;grid-template-columns:26% 74%;align-items:center;padding:25px 0}
+.toolRow:last-child{padding-bottom:0}
+.toolRow h3{font-size:clamp(16px,1.4vw,22px);color:#bdbdbb;font-weight:400;letter-spacing:-.025em}
+.toolRow ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;gap:20px 10px;margin:0;padding:0}
+.toolRow li{display:flex;align-items:center;gap:12px;font-size:clamp(15px,1.17vw,19px);letter-spacing:-.02em}
+.toolIcon{width:38px;height:38px;display:grid;place-items:center;border-radius:9px;flex:none;font-weight:700;letter-spacing:-.04em;font-size:21px}
+.toolIcon,.camera{transition:transform .22s ease}
+.toolRow li:hover .toolIcon,.toolRow li:hover .camera{transform:translateY(-3px) scale(1.08)}
+.aiIcon{position:relative;background:#252625;font-size:14px}
+.aiIcon img{position:absolute;inset:0;border-radius:9px;object-fit:contain}
+.toolIcon svg{width:100%;height:100%}
+.Pr,.Ae{background:#05005d;color:#a6a6ff}
+.Ps,.Lr,.Au{background:#001e36;color:#31a8ff}
+.camera{font:900 26px Georgia;letter-spacing:-.05em}
+.sony{letter-spacing:.03em;transform:scaleX(1.1);transform-origin:left}
+.canon{font-size:31px;letter-spacing:-.08em;color:#ff3743}
+@media(max-width:1150px){.toolRow{grid-template-columns:1fr;gap:21px}.toolRow h3{font-size:17px}}
+@media(max-width:760px){.toolRow ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.toolIcon{width:33px;height:33px;font-size:18px}.toolRow li{font-size:15px;gap:9px}.toolRow h3{font-size:16px}.toolRow{padding:23px 0;gap:18px}#toolTitle{font-size:clamp(36px,9.6vw,48px)}}
+@media(max-width:510px){nav{gap:13px;font-size:13px}.talk{padding:8px 10px}.mark svg{width:47px}}
+@media(max-width:360px){nav{gap:10px}.talk{border:0;padding:0}.toolRow li{font-size:14px}.toolIcon{width:29px;height:29px}}

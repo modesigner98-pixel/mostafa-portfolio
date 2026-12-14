@@ -9,7 +9,7 @@
 </head><body id="home">
 <header class="wrap">
 <a class="mark" href="#home" aria-label="Mostafa Mansour home"><svg viewBox="0 0 88 40" width="80" fill="none" aria-hidden="true"><path d="M5 36V5L21 28L37 5V36M37 5L53 28L69 5V36" stroke="currentColor" stroke-width="8" stroke-linejoin="bevel"/><circle cx="82" cy="32" r="4" fill="#ff7247"/></svg></a>
-<nav><a href="#work">Work</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a class="talk" href="#contact">Let's talk</a></nav>
+<nav><a href="#work">Work</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a class="talk" href="#project">Start a project</a><button id="lang">عربي</button></nav>
 </header>
 <main>
 <section class="hero wrap" aria-label="Featured films">
@@ -26,6 +26,49 @@
 <div id="grid"></div>
 
 </section>
+<style>
+#lang,.cv,details button,.perks b{color:var(--accent)}
+.perks,#brief{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+.perks article,details{border-top:1px solid #454545;padding:20px 0}
+.perks p,#project p,details p{color:#ccc;line-height:1.6;margin:12px 0;max-width:54ch}
+.perks b,summary{font-size:21px}
+summary{cursor:pointer}
+details:first-of-type{margin-top:30px}
+.cv{display:inline-block;margin:20px}
+#brief label{font-size:15px;min-width:0}
+#brief :is(input,textarea,select){display:block;width:100%;min-width:0;margin-top:9px;background:#191a1b;color:white;border:1px solid #484848;border-radius:10px;padding:13px;font:16px Arial;color-scheme:dark}
+#brief label:nth-last-child(-n+3),#brief button{grid-column:1/-1}
+#brief button{margin:0}
+.status{display:inline-block;margin-bottom:20px}
+.status:before{content:'';display:inline-block;background:#72dc92;border-radius:50%;width:9px;height:9px;margin-inline-end:10px;box-shadow:0 0 12px #72dc9299}
+.brandGrid li{gap:10px;font-size:17px}
+.brandGrid li:hover{border-color:var(--accent)}
+.brandGrid img{width:44px;height:44px;object-fit:contain;filter:grayscale(1);transition:.35s}
+.brandGrid li:last-child img{background:white;padding:4px}
+.brandGrid li:is(:focus,:hover) img{filter:none;transform:scale(1.12)}
+#guideChoices a:last-child{grid-column:1/-1;background:var(--accent);color:black}
+@media(pointer:fine){.frame{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23ff794d'/%3E%3Cpath d='M19 14L35 24L19 34Z'/%3E%3C/svg%3E") 24 24,pointer}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes enter{from{opacity:.2;transform:translateY(18px)}}
+.enter,#guidePanel:not([hidden]){animation:enter .55s ease-out}
+@keyframes floatLogo{50%{transform:translateY(-5px)}}
+.enter .brandGrid li,.status:before{animation:floatLogo 4s ease-in-out 3}
+.brandGrid li:nth-child(even){animation-delay:1s}}
+@media(max-width:700px){.perks,#brief{grid-template-columns:1fr;gap:14px}nav a[href="#toolkit"]{display:none}nav{gap:10px}nav .talk{padding:7px;font-size:12px}}
+[dir=rtl] :is(h1,h2,h3,.eyebrow,.bio p,#filters button){letter-spacing:normal;line-height:1.3}
+.hero,.reach,.brandGrid,.toolRow ul{direction:ltr}
+[dir=rtl] .title{text-align:left}
+</style>
+<section class="wrap section"><h2>Inside the <em>projects.</em></h2>
+<details><summary>Hala Park</summary><p>I filmed valet parking, car care and EV charging across multiple locations, then edited a brand film and shorter social cuts.</p><button data-film="3">▶ Watch film</button></details>
+<details><summary>SIMONSWERK</summary><p>I paired close-ups of concealed hinges with interviews and guest reactions to create an event recap and vertical clips for social media.</p><button data-film="4">▶ Watch film</button></details></section>
+<section id="why" class="wrap section"><h2>Why work <em>with me?</em></h2>
+<div class="perks">
+<article><b>01 / 7+ years in media</b><p>I plan, shoot and edit your film. You work with one person from the first brief to the final cut.</p></article>
+<article><b>02 / Across the UAE</b><p>I have my own car, a UAE driving licence, independent residency and a filming licence.</p></article>
+<article><b>03 / Arabic &amp; English</b><p>We can plan the story, direct interviews and review edits in either language.</p></article>
+<article><b>04 / Live action &amp; AI</b><p>I combine Sony and Canon footage with AI visuals for shots that are difficult to capture on set.</p></article></div>
+<a class="primary" href="#project">Start a project</a><a class="cv" download="Mostafa-Mansour-CV.pdf" href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly9tb2Rlc2lnbmVyOTgtcGl4ZWwuZ2l0aHViLmlvL21vc3RhZmEtcG9ydGZvbGlvLykKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyA0OCA2NzYgMzAwIDY5NSBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKNSAwIG9iago8PAovQW5ub3RzIFsgNCAwIFIgXSAvQ29udGVudHMgOSAwIFIgL01lZGlhQm94IFsgMCAwIDU5NSA4NDIgXSAvUGFyZW50IDggMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIAogIC9UcmFucyA8PAoKPj4gL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA4IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNyAwIG9iago8PAovQXV0aG9yIChhbm9ueW1vdXMpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjEyMTQxMTI4MzUrMDQnMDAnKSAvQ3JlYXRvciAoYW5vbnltb3VzKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjEyMTQxMTI4MzUrMDQnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAodW5zcGVjaWZpZWQpIC9UaXRsZSAoTW9zdGFmYSBNYW5zb3VyIHwgRmlsbW1ha2VyIGFuZCBWaWRlbyBFZGl0b3IpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKOCAwIG9iago8PAovQ291bnQgMSAvS2lkcyBbIDUgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDExNjkKPj4Kc3RyZWFtCkdhdTBCYkF1PnEnXSVxJm1dbT9sJkxeUDw+b2NwXzFsXjZgWExgMGEhbSlEQV8jWmY4MW09IWgiWCNnQ2pAKTREYSgqM21BX3IoMiFaPVxxTFNcKEchVCViUmgpLDo4XnBYR0pOX0EjUktfPiU1PXRhOVBldStHSG9lQHR0YWA3Rj5eVWtpbCRUbTFYPmVrX0ZLPDlrTURRRkFday0yQz9dTDw4Z2dqJVNjKyg+JE1bUWNubWA+M0dtXzhgZXRPIjBfIUNLK0wvI08pNkgqVz1qUjowTGNnMFxIIUZiKmpHSUo8Yz1nPGtoL3Aka2BMW2BGUC0ucixvRUU2MT9iR3I0Sk9VVytKbE9rSjVgRUkoWisuLmxybTFiJFM8azFlMEQ9PF4vc3IiZk9GSVIkOTlXVlRYUzk/cCVTWEZUNSExWlVHKEBMW2tHOUZlUTVOL1RBJUtSYjcyV2JhUEEyYkFtKDM9XzQydGFdWjNhKjBUJW9iNmtHQkBpKDVyIj9vSixjYjgqNylAM0h1YVNjLSwkWFc3dEpZVjtPYShubEhPSDNmUFNgNDVhXjlvakUmbmpFOiQrKmxKVE9kYVBgP1Y9bERwXUk3Pl4lLyw2VkJzLkZGK1k+LVEoXElqOWlpSVNWNmRcblR0dTdpbj8zckk2L0tKWC9hPCVEbCZVQCY6cENZP2crXVYkbyhJRFdnRG5TTVg8XHM1JmVMIic2YXRiJkFDcyRkKTkzQyFZSTVlIS90SiY7UDdqZEdoOkMrYzxBLzcmZSRUKykyLjJpUDM8Xy1INFJTZyFCWlB1VW9gSmRSKHFTVzI6MEtXTCkoLkdKcUBuZmFYMVtNVEIsM2FYPVhyP1EuRiVuZnRLZ0c7Y18pQ3M1cklpNUFwTC1KLF1EQmMkQ0hALi10OCRoQCxrM0VrNGRkPTFlcFNQRSxvdVNeXiZNRTEtOVRDYyZpdCtZUm0rNUgpRjdrTExoNjhKY3FJQy1qL1w4XHIjbEsodSFtUXIvUm5eVmxnPFRpUT00JyVVaCIzaDhLaCd0NFlPIUw6NSVrXEtsVVhpZnUzQ1E8K3EucktCJyZfRWdIcERCWGIjU2NcUU9BKGdRJElGVT1pVGI4Ri9bSmthUSxYMmEhaDxrUUZAYCJHM2ZWXUsmWCY2TGE+VVRfXV1KIkZPM3VbVm4kcz87T0NFTHRXWF06JSMpdSksNUcrSERVTkAsPm9hdEhaWW1vOSwqSUYyPHAyVHRxTml1Z2MqPydMdT1hSS5CRV5bM1VYJDJJYlBvZUlIMmxJIU5RLWsjdVZAQ2dTNGJEUm1ENVx0Z1BzKClhIiNjLkI7NiFtLjJuVWtJVURUO0YyRT5ubVQ7c3UzJmxeKVQ9LVVRZkEmL3FZN29zVCwiKkgwNU5KUzduUEFjTG1aP1dQJGBgbD5TNmZqI3ElaGBcISVyNW5qbC9FUW8rYD0saU5FKkRJJVo1NiFtPjNicztLUy1AK18sYGFBMSgpXi0oU1JBSDQkUF5QaSk3VWtBXklecVsmclpgNUs5Y0VsIjVwITVnNjtOO34+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTAKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MDcgMDAwMDAgbiAKMDAwMDAwMDcxOCAwMDAwMCBuIAowMDAwMDAwNzg2IDAwMDAwIG4gCjAwMDAwMDEwODMgMDAwMDAgbiAKMDAwMDAwMTE0MiAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzw1MmY2MGFkNGM2NTUyZGNiYjM1ZjhjNTc3ODYzZWEzMz48NTJmNjBhZDRjNjU1MmRjYmIzNWY4YzU3Nzg2M2VhMzM+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDcgMCBSCi9Sb290IDYgMCBSCi9TaXplIDEwCj4+CnN0YXJ0eHJlZgoyNDAyCiUlRU9GCg==">Download CV ↓</a></section>
 <section id="about" class="wrap section split">
 <div class="portrait"><img src="mostafa.jpg" alt="Mostafa Ibrahim Mansour"></div>
 <div class="bio"><div class="eyebrow">About me</div>
@@ -52,20 +95,30 @@
 <section class="wrap section" id="brands" aria-labelledby="brandsTitle">
  <h2 id="brandsTitle">Brands I've <em>worked with.</em></h2>
  <ul class="brandGrid" aria-label="Selected brands">
-  <li>Peugeot</li>
-  <li>Mercedes-Benz</li>
-  <li>ELARABY Group</li>
-  <li>Sensodyne</li>
-  <li>Amazon</li>
-  <li>noon</li>
-  <li>Emaar</li>
-  <li>Aqar</li>
-  <li>TRESemm&eacute;</li>
-  <li>Lanc&ocirc;me</li>
-  <li>L&rsquo;Or&eacute;al</li>
-  <li>Vichy</li>
+  <li tabindex="0"><img alt="" src="data:image/png;base64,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">Peugeot</li>
+  <li tabindex="0"><img alt="" src="data:image/png;base64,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">Mercedes-Benz</li>
+  <li tabindex="0"><img alt="" src="data:image/png;base64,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">ELARABY Group</li>
+  <li style="font:bold 21px Georgia">Sensodyne</li>
+  <li tabindex="0"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACWUlEQVRoge2aP24aQRSHvzeKpXTcwCnXckNukLV7Q0UVu4E7uHEkoHAK3wEnUoQbKkhqTG4Qp0ChC0fYjirjYnay62XBsPwZVtqvGfE0Gn6/9+bNIHaFBeg6ZYQamnPgFCgtmrsjAmCMMETTk3ue0iZJMqAbvENzC3zctcI16TLjRh6YxoMvDOgGF2i+sf9sr0qA5lK+8MMG/hsIxQ/c6FoTzYU1IQD6imOO+M3hZj5JwIyyPDBVABzxmfyIByjxllsA0XXKwC/HgrLyXiHUXKvIjFBT4TmfTzTnCnNJ5ZVTRb6aN0lJuVawKYUB1xQGXFMYcE3uDbxxLWAhng8nPngfYPLTxPqtuWnzBqrhpD8jmIx2I24Z1RZUmi9jnm/GFE2i6+i5RTphaNBOdb1T4gmEqAqen6onvQfuzsxYacL1Y7ToPui3IpGT0asJTK8AGMfXj9HnQTv6gl3i+VBtmvHuzJiwO6Ix9yfKkiaejMwC1oTdl5WmMbPNHok3rN3vg7ZZ31bfJjDB4grESWssy2QUnRLLTFlhEIlNxu16/Xa0Tkcv7cXVDECUiUVGtkFSqN1OtidTWN1AnGUVWRdbwYy9lc2AxVYlvndXwYreQh9tZiANa+TEj2L2TIetX47bN7Bncv9jrjDgmsKAawoDrlGYp4F5JVDA2LWKDRgrhKFrFZkRhgpNz7WOzGh6KnwC3nWtJQNduefJnELCDflq5oB/fILwGJUOU4Qrt5rWQHMpX/kLsXtAOnxHqHDYlQjiT+khcZGFJsocZk90mVGOi4eUt1UseXnd5hk+j8s+j9cPIQAAAABJRU5ErkJggg==">Amazon</li>
+  <li tabindex="0"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAb1BMVEXz4AgAAAD24wjBsgYHBwHs2gixpAahlAV6cASQhQVyaQTHuAaFegQcGgD65gj96Qjl0wdlXQPWxQc1MQIQDwCnmgW5qwbgzgd/dQRRSwNBPAI8OALQwAdbVAOYjAVLRQJrYwMrKAEkIQEwLAEWFAB8gFi3AAADZ0lEQVR4nO2X2ZaiMBRFIRiQwRBQxBAmh///xgpkYIpWV+nqh+67X1x4Mpzc3EyOAwAAAAAAAAAAAAAAAAAAAAAAYAch9ENBai/F7/okAjQWxbQsKXU2NZBDBwVvlUHb1BpbJKZFUfGVB1QGgoIikrcR48eKXfxlRwT7l6Y68q4P4/VwkHNOsup4rJrEd4j6Ly+GFrFoMRha5M2+0JrNgOcOxDS8uxoWz3TsV0Y4ZPGiruOxk9Z23VmOFPnjt4fb69Ti+WkQlIGIu3NCXR7V3UJwL1M8Ee2XWlOOU+nvxj6XFUP82sAaX8YMxXytZNoBomytsRwZA2uCnxk4eONgYovUUBnpsttqtxo9M+DG9ll4YsDt8TDGyiYlY0Xc2zSGnxrovo/AoWLcJJWIJgr1x+nOupspN2QUKczntWNX02dA5gYOnPGH/vCsIZgM3Fuapmkdqc+WIE/VfUQ1SVPHb5TUiATBOjn6MxJarONxzIkxcA3LNCW5bjG0rkVj4OSNixxhNbUsJRc9KrW+MDNFTQAirelotakx4I0bCqKZKvp6Cgqd3LmchTsmB6kkZk3qvN87WDXamzXhqIFWxkCRKqm+jt88t82BNtCtV9ctp1LZ0WnlF7LtjuZy2zpNGwzK1Uj0FPDSaHLuHvUrA3sjYjmUQ+2vAjB0clXmYhkmPt9eVIrkykBkNKSCY12I2kC4NZBIxZ9VIzJBdvFZalk6a0mlRXGWBpJJ2f/OgPzdzbfxVI3S09GZJbY6A9z23zHwfApOf2cK3kzCtw3EWCpuOVuG8h/rMqxVcfIxA5aNSO2S1o1IbcZmI3rfQKqSwG3Vdqv7P8WIqPnRDhA2hT9ngHgqBLsoFgcOLvQFZDiMHH1SZ74jDiNPRUTst5+bAjQ7jq8dn47j4Vw1IRApWVU3y3H8CQPUcukxF5LIpjXTlewDBsSVzHK5UZdCVG6uhOIIzdFHDYi1tbmUTXlPm7W2uJR+xIDYelbjTObX8v0qNvNr+dsGTrFaX35n5uHW14u6TtwctPYQz5n5w+SPDZTt8DYLZpcFL5CvNfUpnmZJ1vGKWZ9mXth3nLMsOesHHcrH+sHsESVbDEpL/4583C7esNs/hscpffk4XWjft/gLXlV/s2kAAAAAAAAAAAAAAAAAAAAAAP5PvgDalzTchAmOAgAAAABJRU5ErkJggg==">noon</li>
+  <li tabindex="0"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAY1BMVEUAAAD////s7OxsbGzNzc1ISEj7+/uwsLCLi4vv7+/V1dUNDQ1NTU3a2tq+vr5dXV0ZGRn19fXh4eGpqamRkZFUVFR1dXUUFBS2trYzMzMeHh4+Pj6fn5+ZmZl9fX1iYmIoKCgSU3l/AAACI0lEQVR4nO3a6W7qMBAFYJI4C06dzVmbhbz/U97m0mKrQgVLHh2qzvmFhBV/gizOeE4nDofD4XA4HM4vSl4NQ54/MzAfhuqZgY7ZgjpslBDFmOplWde2bbOvfHxu12XR6VgIoZqwTiL/gChwSDL5B5ROAIK/4M0FUPuf/zQ7/QIEgCkxxz/LjyilmiY818k9wLt/wLs1Ubrv05E5jrvyEvXblq16FCq8jYj9A04WQP8wbI/LPls6WsBCcHgGOAFWCMCc4kEGATTmKt8gAGkAPQQgboD6AgEUBlBCAKN5FFDc5x5HowHLDRC+QQArGtAaAMXD9nGyPw/Y/jygR18FDDAvh6BbMQMsAGY98EIA0JLslQAEFSCPgGoiKA58A3w/Cat97i59to6FkFKFRFepVSZr1LU8Et4tjwQ7OeBBaOZnwCsBkkLrdByLQgj5mf8n5VG0O76fqQF374TDPs1dGW3tmtID0A8j/HoAvSYEvRcwgAEMYAAc0DMADYAXqeAAeKESDoAXq+HleviGhUYDUjTAbNuBluVm4xL0YiLRgAYNMNv3oEqpqUeB3o4tAKZSagEwlVILgGlgMIBnOij8t9NZrVx3e0jyap/muIv6rdUiUf7rxXYzm0hNxuIaIaRqwvPniML7/G7tfBQAp4ZGCoBTSycFwKmplQKwBfXR1yulFD9EymMfoU7k7h1wbWx+fHnnR2PzUHmfn8PhcDgcDodDk394Px51Sj+xXQAAAABJRU5ErkJggg==">Emaar</li>
+  <li style="font:bold 21px Georgia">Aqar</li>
+  <li tabindex="0"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAMAAAApWqozAAAAMFBMVEUjHyDX1tYbFxjJyMj///+Vk5T6+fksKCkzLzC7urtJRUYgHB1qZ2ilo6T08/M4NDXk/OHIAAAAjUlEQVQ4je3UywrEIAxA0ZiJxlf0//+2KsxCaYOLWXTAuzGUQ6GFCM5s58DAdubgH2FcUnGNU1XBiXOYyhr2QlMBNWyL6xGNo4iCgWPuBXJhDDFpHwjMDN6SkzpG9W+kFnLD1mOfVdz74vX5wQe/CJNs4rbjIpnTFm675f26Uc84Id6896236J/g8tmuXIgvCBsQC06gAAAAAElFTkSuQmCC">TRESemm&eacute;</li>
+  <li tabindex="0"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAYFBMVEUAAAD///8zMzNDQ0NRUVG1tbWLi4uioqIoKCgICAjW1tbn5+caGhp5eXmUlJRmZmYRERFvb29dXV04ODgfHx9KSkqEhIS/v7+pqambm5vu7u7c3Nz39/fHx8dWVlavr6+48UHBAAADkklEQVR4nO2WiZLjKAyGERjb2AaD79vv/5Yr8JGkazez3TvVvTWlryoxJiD9CCHCGEEQBEEQBEEQBEEQBEEQBEEQBPEnwdMfdR8ZM471j7mvy7LcKvziP+O/aFLln5YX9utWbKmdLl8MVNdbmsghOnx1a1f4hurkaOING6E/lknS62N0OQzdOVHsu7Z+1jjGWusuMeKNhBymDx3JLQUgaw/r0itR8TT6Nz3JOjxi/2bAXYaOdLAS5iB8g3kLPc69ETCAeXnfluVqtvkEfUhzof0+jxAfP7iee8fxi4VhgT281zmsIS1Efuq3xRsByWXnErTDFcpIxguEeLRegIb1iDxrtpo5yM9hzTL5FfYG5hCCWJ+BuwW85YOAtmOQ3QIwmuHnIGBZ9DXKWjXDeL1I6BvGVjYtvkvJesrLFwHqEwLGiK2LuwQwkcFSoSnHWXkv2VNOsF3tDrzDFTdlxRDEEc8OqZeAuvn3AnjnPfW3ALZNMPOQA/KOTBC6wF0EXQjTzqJpwd3rWSqPrBD5kjjn4v5dCnwQYMZWVGcSBwHeehYEzLA+DcS9uc2WgNvBDSsGzFnM+CI5tkfkc8k5F9Xbev0iwBqDBzeD4SEAcx8kd17AcwQGgLsGa8AVb7hvboHKH5sYBsW+lAMuJE8EmXgIYCtAjxEwLzngJiivNv7imMaUKHZYOuUVyZR95RTYsvKPtD/6TgF2Bm+QwxQ9pjUzXAXL9rCmLFQ7vYAf42AVnxeg/Gk7gtUd9ecUwKI8rGg9C80xOIbpjKyACXNv9zPSNSy9ykMWfVJAylR1HvRoXsonAbgwb5fPVyFIOfrer0LQh5w/SmYX9qXNwvxHJXx3DvvDTmFqVo/nwEbCjs3tSvtiCOtr+znB0IpKBGdJNmJ5EnLu/PU1h77jYozmsKrorIjnzv4tNpLr4G+sWDbMDefNzse1j5jV8rrF6jKYT13ntN7EqbPCm1S7LjjZ+icnlVxRm9Wr7LAO6Nhs7J9QKed1HT4+sufRttjRMMX5HTqrHuOfykpa1+nVejrsDZ5+6+cH0PZ/+MPwf8E2TXFeq9hSTKnQ+D4BOjGYq6XBPZHGlGxrVSET/euJvwvTiUHVxmC9XUVnGOZ1HUfV94XAjLpiZaJjvBN03zJXqbQzw/f9Ja/Qld0Ex6dmImKiZtz94pr7rfik88Uan/j9B5wqgiAIgiAIgiAIgiAIgiAIgiCIH+UvcwgtWG9geqUAAAAASUVORK5CYII=">Lanc&ocirc;me</li>
+  <li style="font:bold 21px Georgia">L&rsquo;Or&eacute;al</li>
+  <li tabindex="0"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAADGElEQVRogbWYsYvUQBTGf5dY+jdsZWVxHBamvcrCyvrQsFjLcoiIlYhYHCLLeVjLEg5LEQsLC9nSdLJ/wv4Jx5aGs7jZM9mbyXwzmXywLJl5Sd77vjeT92Yvu//kIzADNthx2/zfa+rqj8MmOfKi/AUc0u/XKgMWrQHbb4sXYzhqQ16UD7hy3ufXMjOsngnPPcqL8iCxry68Emw2wOvMXMzFB0+j3AnADvt9mDd1dZEBNHW1RlNhlhflZIB/CkrBZgN8Bshag6oKz0M9UmFS9EgwnRvS/wdgBt4KN89GXAsKiWvg3fYi25mc49622pjqPmkIyP3Tpq7+bi86ATR1dYHGwqMg7zQ8FGzWwKf2wK4CoKkwMYwlQV6Ut9BI6bAPlgACVFD2ahWPAd/utm7q6nR30KYAaCocJlThTayNNQCjwkx46HvBphd5UR7jZ3/Z1NXCNuFSAOAcvwr7Q1QwuX8smJ64JpwBmMXyXXj4kLXwDD/7G+C3a7JPAYAPghND1sJUsJmblLaiNwBTqX4RXqLULx3kRTkF9j1m1zWPCz4FQFMhptRWcv+65nHBG0BAv6AWg9udx8d+p+ZxQVEANOdC1sJUsLnx1bVBCiCgX/CuBTH3b9Q8LqgKgKaCshaU3JfYh4AAAlSYuiZMiiVjH8IUgOGltlIyy+xDYABi1zYxu0wHppf21VcrW8XZh1AFQKtUj02d04bSS78MdSY4ALFfmHBV4wNB7P8M9SdGAYBvgk07jZ4K9osYR6ICMF/npcesXWor6fM1xpfdPA3BCf5ThDIvyrt0z1htOPPVPC7sXV5e7sXcCJAX5TnaQVQf1sCdkK2zjdg1sIVSqfoQtO/vYlAAAf2CC0FfXRuGKgDDVBjEPiQIYIAKg9mHNApAnAqD2YdEAQR0bVsE1zwupFIAAlpKIInzkDCAgH5h5Tpli0FKBUBTIRn7kDgAQYWk7EN6BQB+9MwtUr8seQCmpl9aprynbDEYQwGwnyb3nnHGYpQALCpsCNtmZYylAHRVGIV9GDEAo8LKXI7CPgzryBScAgdjsQ/wD3AEGHThZv9eAAAAAElFTkSuQmCC">Vichy</li>
  </ul>
 </section>
+
+<section id="project" class="wrap section split"><div><a class="status" href="#brief">Available for work</a><h2>Start a <em>project.</em></h2><p>Share the details you have. Review your message in WhatsApp before sending it.</p></div>
+<form id="brief">
+<label>Project type<input name="kind" required maxlength="90" pattern=".*\S.*"></label>
+<label>Service<select name="service"><option>Filming + editing</option><option>Filming</option><option>Editing</option><option>AI video</option><option>Live production</option><option>Let’s discuss</option></select></label>
+<label>Location<input maxlength="80" name="place"></label>
+<label>Preferred date<input type="date" name="day"></label>
+<label>Budget (AED)<input maxlength="50" name="budget"></label>
+<label>Project notes<textarea name="notes" rows="3" maxlength="450"></textarea></label>
+<button class="primary">Continue to WhatsApp ↗</button></form></section>
 <section class="wrap section split" id="contact"><div><div class="eyebrow">Contact</div><h2>Let's <em>talk.</em></h2></div>
 <div class="reach"><a href="mailto:mostafamansour14@hotmail.com">mostafamansour14@hotmail.com</a><a href="https://wa.me/971564771184" target="_blank" rel="noopener">WhatsApp &nbsp; +971 56 477 1184</a></div></section>
 </main><footer class="wrap">© 2026 Mostafa Mansour<a href="#home">Back to top</a></footer>
@@ -82,4 +135,149 @@
 <dialog aria-labelledby="title"><div class="tools"><h3 id="title"></h3><button id="close" aria-label="Close film">×</button></div>
 <div id="screen"></div><div class="tools"><button id="retry">Reload player</button><button id="next">Next film</button></div></dialog>
 <script src="films.js?v=4"></script><script src="covers.js?v=4"></script><script src="app.js?v=6"></script>
-</body></html>
+<script>;(()=>{
+const f=$('#brief'),lang=$('#lang'),choices=$('#guideChoices')
+choices.replaceChildren()
+$('#guideTitle').textContent="Hi, I’m Mostafa! What do you need?"
+for(const [id,text,service] of [['films','A videographer',1],['project','A video editor',2],['ai','AI videos',3],['work','Explore my work'],['why','Why hire me?'],['brands','Brands'],['toolkit','Toolkit'],['contact','Contact'],['project','Hire me ↗',0]]){
+ const a=document.createElement('a')
+ a.href='#'+id;a.textContent=text
+ a.onclick=()=>{
+ if(service!=null)f.elements.service.selectedIndex=service
+ if(id==='work')selectGroup(...groups[0])
+ setGuide(false,'point')
+ poseTimer=setTimeout(()=>setGuide(false),1700)
+ requestAnimationFrame(()=>{let dest=$(groupForHash[id]?'#work':'#'+id);dest.tabIndex=-1;dest.focus({preventScroll:true});dest.scrollIntoView()})
+ }
+ choices.append(a)
+}
+guideToggle.onclick=()=>{setGuide(guidePanel.hidden);if(!guidePanel.hidden)choices.firstChild.focus()}
+if(!sessionStorage.getItem('greeted')&&['','#home'].includes(location.hash)&&innerWidth>820){
+ setGuide(true);sessionStorage.setItem('greeted','1')
+}
+document.addEventListener('click',e=>{if(!guidePanel.hidden&&!e.target.closest('.portfolioGuide'))setGuide(false)})
+for(let b of document.querySelectorAll('[data-film]')) b.onclick=()=>openFilm(+b.dataset.film,[3,4])
+const dict=Object.fromEntries(`Work|أعمالي
+About|عني
+Toolkit|أدواتي
+Start a project|ابدأ مشروعك
+Video editor & filmmaker|مونتير وصانع أفلام
+Mostafa|مصطفى
+Mansour|منصور
+Based in the UAE|مقيم في الإمارات
+Explore my work|شوف أعمالي
+Featured film|فيلم مختار
+Selected|أعمال
+work|مختارة
+Inside the|من كواليس
+projects.|المشاريع
+▶ Watch film|▶ شاهد الفيلم
+About me|عني
+Behind the|وراء
+camera.|الكاميرا
+Filming|تصوير
+Licensed for filming in the UAE|رخصة تصوير في الإمارات
+Residency|الإقامة
+Own UAE residence visa|إقامة إماراتية مستقلة
+Driving|القيادة
+UAE driving licence|رخصة قيادة إماراتية
+Education|التعليم
+Management Information Systems, Higher Institute of Engineering and Technology|نظم المعلومات الإدارية، المعهد العالي للهندسة والتكنولوجيا
+Why work|ليه تشتغل
+with me?|معايا؟
+01 / 7+ years in media|٠١ / خبرة ٧ سنين في الميديا
+02 / Across the UAE|٠٢ / في كل الإمارات
+03 / Arabic & English|٠٣ / عربي وإنجليزي
+04 / Live action & AI|٠٤ / تصوير وذكاء اصطناعي
+Download CV ↓|تحميل السيرة الذاتية ↓
+My creative|أدواتي
+toolkit.|الإبداعية
+Camera systems|الكاميرات
+AI visuals|المحتوى بالذكاء الاصطناعي
+AI assistants|مساعدات الذكاء الاصطناعي
+Editing & motion|المونتاج والموشن
+Photography & design|التصوير والتصميم
+Audio post-production|معالجة الصوت
+Brands I've|علامات تجارية
+worked with.|اشتغلت معاها
+Available for work|متاح للعمل
+Start a|ابدأ
+project.|مشروعك
+Project type|نوع المشروع
+Service|الخدمة
+Filming + editing|تصوير ومونتاج
+Editing|مونتاج
+AI video|فيديو بالذكاء الاصطناعي
+Live production|إنتاج مباشر
+Let’s discuss|نحدد مع بعض
+Location|المكان
+Preferred date|الموعد المفضل
+Budget (AED)|الميزانية بالدرهم
+Project notes|تفاصيل إضافية
+Continue to WhatsApp ↗|متابعة على واتساب ↗
+Contact|تواصل
+Let's|خلينا
+talk.|نتكلم
+Back to top|رجوع لأعلى
+Explore with me|اكتشف معايا
+Reload player|إعادة التحميل
+Next film|الفيلم التالي
+Hi, I’m Mostafa! What do you need?|أهلاً، أنا مصطفى! بتدور على إيه؟
+A videographer|مصور فيديو
+A video editor|مونتير
+AI videos|فيديوهات AI
+Why hire me?|ليه تختارني؟
+Brands|البراندات
+Hire me ↗|ابدأ مشروع معايا ↗
+Films|أفلام
+Fashion|أزياء
+Automotive|سيارات
+Creator|محتواي
+Brand & Event|إعلانات وفعاليات
+Interviews|مقابلات
+AI & CGI|ذكاء اصطناعي ومؤثرات`.split(/\r?\n/).map(s=>s.split('|')))
+function mapText(selector,values){document.querySelectorAll(selector).forEach((el,i)=>dict[el.textContent.trim()]=values[i])}
+mapText('details p',['صوّرت خدمات صف السيارات والعناية بيها وشحن السيارات الكهربائية في أكتر من موقع، وجمعت اللقطات في فيلم تعريفي ونسخ قصيرة للسوشيال ميديا.','جمعت لقطات قريبة للمفصلات المخفية مع ردود فعل الضيوف والمقابلات، وطلعت بفيلم يلخّص الفعالية ومقاطع رأسية للسوشيال ميديا.'])
+mapText('.bio p',['أنا مصطفى منصور، صانع أفلام ومونتير وصانع محتوى مصري مقيم في الإمارات.','على مدار سبع سنين اشتغلت على مشاريع من أول الفكرة لحد النسخة النهائية. بصوّر أزياء وحملات إعلانية وفعاليات بكاميرات سوني وكانون، وبستخدم الذكاء الاصطناعي لتنفيذ مشاهد بتكمّل التصوير.','عندي كمان خبرة في البث المباشر والمونتاج اللحظي للفعاليات.'])
+mapText('.perks p',['بخطط للتصوير وبصوّر وبعمل المونتاج. بتتعامل مع شخص واحد من أول الفكرة لحد التسليم.','معايا عربيتي ورخصة قيادة إماراتية وإقامة مستقلة ورخصة تصوير.','نقدر نخطط للقصة وندير المقابلات ونراجع المونتاج باللغة اللي تناسبك.','بدمج لقطات سوني وكانون مع مشاهد بالذكاء الاصطناعي لما الفكرة تحتاج حاجة صعب تتصوّر في الموقع.'])
+mapText('#project p',['اكتب التفاصيل المتاحة دلوقتي. هتقدر تراجع الرسالة في واتساب قبل ما تبعتها.'])
+let ar=localStorage.getItem('language')==='ar'
+const originals=new WeakMap()
+function translate(root){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
+ while(walker.nextNode()){
+ let n=walker.currentNode
+ if(n.parentElement.closest('script,style,.brandGrid,.toolRow ul'))continue
+ const en=originals.get(n)||n.data.trim()
+ if(Object.hasOwn(dict,en)){
+ originals.set(n,en)
+ const replacement=ar?dict[en]:en
+ if(n.data.trim()!==replacement)n.data=n.data.replace(n.data.trim(),replacement)
+ }
+ }
+}
+new MutationObserver(()=>translate($('#grid'))).observe($('#grid'),{childList:true})
+function render(){
+ document.documentElement.lang=ar?'ar':'en'
+ document.documentElement.dir=ar?'rtl':'ltr'
+ translate(document.body)
+ lang.textContent=ar?'EN':'عربي'
+ f.elements.kind.placeholder=ar?'إعلان، فعالية، ريل…':'Campaign, event, reel…'
+ f.elements.budget.placeholder=ar?'مرنة':'Flexible'
+}
+render()
+lang.onclick=()=>{ar=!ar;localStorage.setItem('language',ar?'ar':'en');render()}
+const today=new Date()
+f.elements.day.min=new Date(today-today.getTimezoneOffset()*60000).toISOString().slice(0,10)
+f.onsubmit=e=>{
+ e.preventDefault()
+ let lines=[ar?'أهلًا مصطفى، حابب أتكلم عن مشروع.':'Hi Mostafa, I’d like to discuss a project.']
+ for(const el of f.querySelectorAll('input,select,textarea')){
+ if(el.value.trim())lines.push(el.labels[0].firstChild.textContent.trim()+' — '+el.value.trim())
+ }
+ window.open('https://wa.me/971564771184?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener,noreferrer')
+}
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('enter');io.unobserve(e.target)}}))
+document.querySelectorAll('.section').forEach(s=>io.observe(s))
+})()
+</script></body></html>
